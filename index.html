@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Aegis Fraud Intelligence Command Center portfolio prototype" />
+  <title>Aegis Fraud Intelligence Command Center</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="demo-banner">DEMONSTRATION ENVIRONMENT — ALL PEOPLE, CASES, ACCOUNTS, DEVICES, TRANSACTIONS, AND EVENTS ARE FICTIONAL.</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark">A</div>
+      <div><strong>Aegis Fraud Intelligence</strong><span>Command Center</span></div>
+    </div>
+    <div class="top-actions">
+      <button id="globalSearchBtn" class="icon-btn" aria-label="Open global search">⌕</button>
+      <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">☾</button>
+      <button class="avatar" title="Demo User">OK</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <nav id="mainNav">
+        <button class="nav-item active" data-view="command"><span>◫</span>Command Center</button>
+        <button class="nav-item" data-view="cases"><span>▦</span>Cases</button>
+        <button class="nav-item" data-view="investigation"><span>⌁</span>Investigations</button>
+        <button class="nav-item" data-view="relationships"><span>◉</span>Relationships</button>
+        <button class="nav-item" data-view="customer"><span>♙</span>Customer Portal</button>
+        <button class="nav-item" data-view="approvals"><span>✓</span>Approvals</button>
+        <button class="nav-item" data-view="notifications"><span>●</span>Notifications</button>
+        <button class="nav-item" data-view="reports"><span>▤</span>Reports</button>
+      </nav>
+      <div class="sidebar-footer">
+        <small>Created by Octavious Kennedy<br/>with AI development assistance</small>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section id="view-command" class="view active">
+        <div class="page-head">
+          <div>
+            <p class="eyebrow">Enterprise overview</p>
+            <h1>Fraud Intelligence Command Center</h1>
+            <p>Unified visibility across investigations, devices, transactions, risk, and recovery.</p>
+          </div>
+          <div class="page-actions">
+            <button class="secondary" id="openVerify">Identity Verification</button>
+            <button class="primary" data-go="cases">Open Case Inventory</button>
+          </div>
+        </div>
+
+        <div class="metrics" id="metrics"></div>
+
+        <div class="dashboard-grid">
+          <article class="panel span-2">
+            <div class="panel-head"><div><h3>Fraud trend</h3><p>Case volume over the last 12 months</p></div><select><option>All institutions</option></select></div>
+            <canvas id="trendChart" width="900" height="260"></canvas>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h3>Risk distribution</h3><p>Current portfolio</p></div></div>
+            <canvas id="riskChart" width="360" height="260"></canvas>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><h3>Top fraud categories</h3><p>By active case count</p></div></div>
+            <div id="fraudBars" class="bar-list"></div>
+          </article>
+          <article class="panel span-2">
+            <div class="panel-head"><div><h3>Global incident map</h3><p>Approximate synthetic locations</p></div></div>
+            <div class="map">
+              <div class="map-grid"></div>
+              <span class="pin p1"></span><span class="pin p2"></span><span class="pin p3"></span><span class="pin p4"></span><span class="pin p5"></span><span class="pin p6"></span>
+              <div class="map-note">Location indicators are approximate and do not establish attribution.</div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-cases" class="view">
+        <div class="page-head">
+          <div><p class="eyebrow">Case management</p><h1>Fraud Case Inventory</h1><p>Search, filter, assign, and investigate 10,000 synthetic cases.</p></div>
+          <button class="primary" id="newCaseBtn">+ Create Case</button>
+        </div>
+        <div class="toolbar panel">
+          <input id="caseSearch" placeholder="Search case, name, IP, institution, location..." />
+          <select id="riskFilter"><option value="">All risk levels</option><option>Low</option><option>Medium</option><option>High</option><option>Critical</option></select>
+          <select id="statusFilter"><option value="">All statuses</option></select>
+          <select id="institutionFilter"><option value="">All institutions</option></select>
+        </div>
+        <div class="panel table-panel">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Case</th><th>Person</th><th>Fraud Type</th><th>Risk</th><th>Status</th><th>Institution</th><th>Attempted</th><th>Investigator</th></tr></thead>
+              <tbody id="caseRows"></tbody>
+            </table>
+          </div>
+          <div class="pagination"><button id="prevPage">Previous</button><span id="pageInfo"></span><button id="nextPage">Next</button></div>
+        </div>
+      </section>
+
+      <section id="view-investigation" class="view">
+        <div class="page-head">
+          <div><p class="eyebrow">Investigation workspace</p><h1 id="caseTitle">Case Investigation</h1><p id="caseSubtitle">Select a case from the inventory to begin.</p></div>
+          <div class="page-actions"><button class="secondary">Generate Referral Package</button><button class="primary">Submit for Approval</button></div>
+        </div>
+        <div id="caseWorkspace" class="case-workspace empty-state">
+          <div class="panel"><h3>No case selected</h3><p>Open the case inventory and choose a case to populate the investigation workspace.</p></div>
+        </div>
+      </section>
+
+      <section id="view-relationships" class="view">
+        <div class="page-head">
+          <div><p class="eyebrow">Graph intelligence</p><h1>Relationship Analysis</h1><p>Explore connections among people, accounts, devices, IP addresses, transactions, and cases.</p></div>
+          <button class="primary" id="expandGraph">Expand Network</button>
+        </div>
+        <div class="panel graph-panel">
+          <canvas id="graphCanvas" width="1200" height="640"></canvas>
+          <div class="graph-legend"><span class="person-dot"></span>Person <span class="case-dot"></span>Case <span class="device-dot"></span>Device <span class="ip-dot"></span>IP <span class="account-dot"></span>Account</div>
+        </div>
+      </section>
+
+      <section id="view-customer" class="view">
+        <div class="page-head"><div><p class="eyebrow">Verified customer access</p><h1>Customer Fraud Portal</h1><p>Submit a report, upload documentation, and track approved case updates.</p></div></div>
+        <div class="customer-grid">
+          <article class="panel hero-card"><span class="shield">◆</span><h2>Report suspicious activity securely</h2><p>Identity verification is required before a new report can be submitted.</p><button class="primary" id="startVerification">Begin Verification</button></article>
+          <article class="panel"><h3>Track an existing report</h3><label>Case number</label><input placeholder="AFI-2026-000123"/><label>Verification code</label><input placeholder="6-digit code"/><button class="secondary full">View Case Status</button></article>
+          <article class="panel"><h3>Customer-visible timeline</h3><div class="timeline"><div><b>Report received</b><small>July 8, 2026</small></div><div><b>Identity verified</b><small>July 8, 2026</small></div><div><b>Investigator assigned</b><small>July 9, 2026</small></div><div class="muted"><b>Review in progress</b><small>Current stage</small></div></div></article>
+        </div>
+      </section>
+
+      <section id="view-approvals" class="view">
+        <div class="page-head"><div><p class="eyebrow">Four-eyes controls</p><h1>Approval Center</h1><p>High-risk decisions require two independent authorized reviewers.</p></div></div>
+        <div class="panel"><div id="approvalCards" class="approval-list"></div></div>
+      </section>
+
+      <section id="view-notifications" class="view">
+        <div class="page-head"><div><p class="eyebrow">Internal notification center</p><h1>Notifications</h1><p>Assignments, escalations, evidence updates, and critical-risk activity.</p></div></div>
+        <div class="panel" id="notificationsList"></div>
+      </section>
+
+      <section id="view-reports" class="view">
+        <div class="page-head"><div><p class="eyebrow">Controlled reporting</p><h1>Reports & Referral Packages</h1><p>Exports require authorization, watermarks, and complete disclosure logging.</p></div></div>
+        <div class="report-grid">
+          <article class="panel"><h3>Executive Fraud Summary</h3><p>Portfolio trends, losses, recoveries, and risk distribution.</p><button class="secondary">Preview</button></article>
+          <article class="panel"><h3>Case Investigation Report</h3><p>Timeline, evidence index, findings, and approval history.</p><button class="secondary">Preview</button></article>
+          <article class="panel"><h3>Law-Enforcement Referral</h3><p>Controlled referral package with hash, watermark, and approval record.</p><button class="secondary">Build Package</button></article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="verifyDialog">
+    <form method="dialog" class="modal">
+      <div class="modal-head"><div><p class="eyebrow">Secure access</p><h2>Identity Verification</h2></div><button class="close">×</button></div>
+      <div class="steps"><span class="active">1 Identity</span><span>2 Verification</span><span>3 Consent</span></div>
+      <div class="form-grid">
+        <label>First name<input required value="Jordan"/></label>
+        <label>Last name<input required value="Carter"/></label>
+        <label>Date of birth<input type="date" required value="1990-01-01"/></label>
+        <label>Customer reference<input required value="CUST-204911"/></label>
+        <label>Phone number<input required value="+1-555-555-0188"/></label>
+        <label>Email address<input required value="jordan.carter@example.test"/></label>
+      </div>
+      <label class="check"><input type="checkbox" required checked/> I consent to identity verification in this fictional demonstration.</label>
+      <div class="modal-actions"><button class="secondary">Cancel</button><button class="primary" id="verifyBtn" value="default">Verify Identity</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="globalSearchDialog">
+    <form method="dialog" class="modal search-modal">
+      <div class="modal-head"><h2>Global Search</h2><button class="close">×</button></div>
+      <input id="globalSearchInput" class="big-search" placeholder="Search cases, people, IPs, devices, institutions..." autofocus />
+      <div id="globalSearchResults"></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
